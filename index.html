@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TTTM2113 Web Development Deliverables</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- ===================== TEMA ANGKASA + AURORA (CSS sahaja) ===================== -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Lilita+One&display=swap');
+
+      /* ============ TEMA ANDY'S ROOM: LANGIT + AWAN + MATAHARI + BURUNG ============ */
+      :root {
+      --navy: #1c4ea8;
+      --clouds:
+      radial-gradient(circle 38px at 110px 130px, #fff 96%, rgba(255,255,255,0) 100%),
+      radial-gradient(circle 52px at 160px 105px, #fff 96%, rgba(255,255,255,0) 100%),
+      radial-gradient(circle 40px at 215px 125px, #fff 96%, rgba(255,255,255,0) 100%),
+      radial-gradient(ellipse 80px 26px at 162px 145px, #fff 96%, rgba(255,255,255,0) 100%),
+      radial-gradient(circle 30px at 530px 270px, #fff 96%, rgba(255,255,255,0) 100%),
+      radial-gradient(circle 42px at 570px 248px, #fff 96%, rgba(255,255,255,0) 100%),
+      radial-gradient(circle 32px at 615px 268px, #fff 96%, rgba(255,255,255,0) 100%),
+      radial-gradient(ellipse 70px 20px at 572px 282px, #fff 96%, rgba(255,255,255,0) 100%),
+      radial-gradient(circle 26px at 735px 78px, #fff 96%, rgba(255,255,255,0) 100%),
+      radial-gradient(circle 36px at 770px 60px, #fff 96%, rgba(255,255,255,0) 100%),
+      radial-gradient(circle 28px at 808px 76px, #fff 96%, rgba(255,255,255,0) 100%),
+      radial-gradient(ellipse 58px 18px at 772px 90px, #fff 96%, rgba(255,255,255,0) 100%);
+      }
+
+      html { scroll-behavior: smooth; }
+
+      /* awan jauh (kecil, perlahan) */
+      html::before {
+      content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: var(--clouds);
+      background-size: 600px 280px; background-position: 0 190px;
+      opacity: .55;
+      animation: drift-far 180s linear infinite;
+      }
+
+      body.bg-body-tertiary {
+      font-family: 'Fredoka', system-ui, sans-serif !important;
+      color: var(--navy) !important;
+      background-color: #57b0ff !important;
+      background-image: linear-gradient(180deg, #3d9bff 0%, #86cdff 50%, #d4efff 100%) !important;
+      background-attachment: fixed !important;
+      position: relative; overflow-x: hidden;
+      }
+
+      /* awan dekat */
+      body::before {
+      content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: var(--clouds);
+      background-size: 900px 420px; background-position: 0 0;
+      opacity: .95;
+      animation: drift 110s linear infinite;
+      }
+
+      /* matahari berputar di penjuru kanan atas */
+      body::after {
+      content: ""; position: fixed; top: -50px; right: -50px;
+      width: 260px; height: 260px; z-index: 0; pointer-events: none;
+      background:
+      radial-gradient(circle closest-side, #fff7b0 0 38%, #ffd52e 40% 52%, transparent 53%),
+      repeating-conic-gradient(rgba(255,205,40,.9) 0 7deg, transparent 7deg 18deg);
+      -webkit-mask: radial-gradient(circle closest-side, #000 96%, transparent 100%);
+          mask: radial-gradient(circle closest-side, #000 96%, transparent 100%);
+      filter: drop-shadow(0 0 22px rgba(255,225,90,.95));
+      animation: spin 50s linear infinite;
+      }
+
+      body > div, body > script { position: relative; z-index: 1; }
+
+      @keyframes drift     { to { background-position: -900px 0; } }
+      @keyframes drift-far { to { background-position: -600px 190px; } }
+      @keyframes spin      { to { transform: rotate(360deg); } }
+      @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50%      { transform: translateY(-16px) rotate(8deg); }
+      }
+      @keyframes halo {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+      }
+      @keyframes fly {
+      0%   { transform: translate(112vw, 0); }
+      25%  { transform: translate(80vw, -16px); }
+      50%  { transform: translate(45vw, 6px); }
+      75%  { transform: translate(10vw, -14px); }
+      100% { transform: translate(-20vw, 0); }
+      }
+      @keyframes wiggle {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-14deg) scale(1.1); }
+      75% { transform: rotate(14deg) scale(1.1); }
+      }
+      @keyframes rise-in {
+      0%   { opacity: 0; transform: translateY(34px) scale(.88) rotate(-2deg); }
+      60%  { opacity: 1; transform: translateY(-6px) scale(1.03); }
+      100% { opacity: 1; transform: none; }
+      }
+
+      /* ------------------------- Tipografi ------------------------- */
+      h1, h2, h3, .h4 {
+      font-family: 'Lilita One', 'Fredoka', sans-serif !important;
+      font-weight: 400 !important;
+      letter-spacing: .01em;
+      }
+      .lead { font-weight: 500; }
+      .text-secondary { color: #eaffe0 !important; }
+
+      /* ------------------------- Hero ------------------------- */
+      .bg-primary.bg-gradient {
+      position: relative; overflow: hidden;
+      background: transparent !important;
+      }
+      .bg-primary.bg-gradient::before {          /* belon */
+      content: "🎈"; position: absolute; right: 18%; top: 10%;
+      font-size: clamp(2.6rem, 6vw, 4.2rem); pointer-events: none;
+      animation: float 8s ease-in-out infinite;
+      }
+      .bg-primary.bg-gradient::after {           /* koboi */
+      content: "🤠"; position: absolute; left: 7%; top: 18%;
+      font-size: clamp(3rem, 8vw, 5.5rem); pointer-events: none;
+      filter: drop-shadow(0 6px 0 rgba(28,78,168,.25));
+      animation: float 9s ease-in-out infinite;
+      }
+      .bg-primary.bg-gradient .container { position: relative; z-index: 2; }
+
+      /* burung terbang */
+      .bg-primary.bg-gradient .container::before,
+      .bg-primary.bg-gradient .container::after {
+      content: "🐦"; position: absolute; left: 0; top: 4%;
+      font-size: 2rem; pointer-events: none;
+      animation: fly 17s linear infinite;
+      }
+      .bg-primary.bg-gradient .container::after {
+      content: "🕊️"; top: 26%; font-size: 1.6rem;
+      animation-duration: 24s; animation-delay: -9s;
+      }
+
+      .bg-primary.bg-gradient img {
+      border: 6px solid #fff !important;
+      object-fit: cover;
+      box-shadow: 0 0 0 6px #ffc61a, 0 0 0 12px #2b7be4, 0 18px 28px rgba(0,50,120,.35) !important;
+      animation: halo 4s ease-in-out infinite;
+      }
+
+      .bg-primary.bg-gradient .text-uppercase {
+      display: inline-block; opacity: 1 !important;
+      background: #e63b32; color: #fff !important;
+      padding: .35rem 1.1rem; border-radius: 2rem; border: 3px solid #fff;
+      box-shadow: 0 4px 0 #a8241d; letter-spacing: .08em;
+      transform: rotate(-2deg);
+      }
+
+      .bg-primary.bg-gradient h1 {
+      font-size: clamp(2.3rem, 7vw, 4.2rem);
+      background: none;
+      color: #ffd42a; -webkit-text-fill-color: #ffd42a;
+      -webkit-text-stroke: 8px var(--navy); paint-order: stroke fill;
+      text-shadow: 0 7px 0 #12327a;
+      transform: rotate(-2deg);
+      }
+
+      .bg-primary.bg-gradient .lead {
+      display: inline-block; background: #fff; color: var(--navy);
+      padding: .5rem 1.4rem; border-radius: 2rem; border: 4px solid var(--navy);
+      box-shadow: 0 6px 0 var(--navy);
+      }
+
+      /* ------------------------- Tajuk seksyen ------------------------- */
+      .section-glow h2 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      color: #fff; -webkit-text-stroke: 7px var(--navy); paint-order: stroke fill;
+      text-shadow: 0 6px 0 #12327a;
+      }
+      .section-glow .lead.text-body-secondary {
+      display: inline-block; background: rgba(255,255,255,.92);
+      color: var(--navy) !important;
+      padding: .55rem 1.4rem; border-radius: 1.4rem; border: 3px solid var(--navy);
+      }
+      .section-glow::after {
+      content: ""; display: block; width: 140px; height: 12px; margin: 1.1rem auto 0;
+      background:
+      radial-gradient(circle at 10px 6px,  #e63b32 0 5px, transparent 6px),
+      radial-gradient(circle at 40px 6px,  #ffc61a 0 5px, transparent 6px),
+      radial-gradient(circle at 70px 6px,  #2b7be4 0 5px, transparent 6px),
+      radial-gradient(circle at 100px 6px, #2a9d45 0 5px, transparent 6px),
+      radial-gradient(circle at 130px 6px, #8a55e0 0 5px, transparent 6px);
+      }
+
+      /* ------------------------- Warna mainan (kitaran 5 warna) ------------------------- */
+      .lab-col                { --c: #e63b32; --c-dark: #a8241d; --on: #fff; }
+      .lab-col:nth-child(5n+2){ --c: #ffc61a; --c-dark: #cf9500; --on: #4a3500; }
+      .lab-col:nth-child(5n+3){ --c: #2b7be4; --c-dark: #1550a8; --on: #fff; }
+      .lab-col:nth-child(5n+4){ --c: #2a9d45; --c-dark: #1b6e2f; --on: #fff; }
+      .lab-col:nth-child(5n+5){ --c: #8a55e0; --c-dark: #5d32a8; --on: #fff; }
+
+      /* ------------------------- Kad blok mainan ------------------------- */
+      .card {
+      position: relative;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--c) 14%, #fff), #fff 45%) !important;
+      border: 5px solid var(--c) !important;
+      border-radius: 1.8rem;
+      color: var(--navy);
+      box-shadow: 0 10px 0 var(--c-dark), 0 22px 28px rgba(0,60,140,.25) !important;
+      transition: transform .25s cubic-bezier(.3,1.6,.5,1), box-shadow .25s ease;
+      }
+      .card:hover {
+      transform: translateY(-8px) rotate(-1.2deg) scale(1.02);
+      box-shadow: 0 18px 0 var(--c-dark), 0 32px 34px rgba(0,60,140,.3) !important;
+      }
+      .card h3 { color: var(--c-dark); font-size: 1.6rem; }
+      .card .text-body-secondary { color: #4d5f86 !important; }
+
+      /* stud Lego di atas kad makmal */
+      .lab-card { overflow: visible; }
+      .lab-card::before {
+      content: ""; position: absolute; top: -17px; left: 26px;
+      width: 120px; height: 16px; opacity: 1; pointer-events: none;
+      background-image: radial-gradient(circle at 16px 16px, var(--c) 0 14px, transparent 14.5px);
+      background-size: 40px 100%;
+      }
+
+      /* lencana */
+      .card .badge {
+      background: var(--c) !important; color: var(--on) !important;
+      font-size: .95rem; font-weight: 600; letter-spacing: .03em;
+      padding: .5em 1.1em; border-radius: 2rem; border: 3px solid #fff;
+      box-shadow: 0 3px 0 var(--c-dark); transform: rotate(-3deg);
+      }
+
+      .lab-icon {
+      display: grid; place-items: center;
+      width: 3.6rem; height: 3.6rem; border-radius: 50%;
+      font-size: 1.9rem; line-height: 1;
+      background: color-mix(in srgb, var(--c) 18%, #fff);
+      border: 3px solid var(--c);
+      }
+      .card:hover .lab-icon { animation: wiggle .6s ease; }
+
+      /* butang */
+      .btn-outline-primary {
+      --bs-btn-color: var(--on);            --bs-btn-bg: var(--c);
+      --bs-btn-border-color: var(--c-dark);
+      --bs-btn-hover-color: var(--on);      --bs-btn-hover-bg: color-mix(in srgb, var(--c) 82%, #fff);
+      --bs-btn-hover-border-color: var(--c-dark);
+      --bs-btn-active-color: var(--on);     --bs-btn-active-bg: var(--c);
+      --bs-btn-active-border-color: var(--c-dark);
+      border-width: 3px; border-radius: 2rem; font-weight: 600; padding-inline: 1.1rem;
+      box-shadow: 0 5px 0 var(--c-dark);
+      transition: transform .12s ease, box-shadow .12s ease;
+      }
+      .btn-outline-primary:hover  { transform: translateY(2px); box-shadow: 0 3px 0 var(--c-dark); }
+      .btn-outline-primary:active { transform: translateY(5px); box-shadow: 0 0 0 var(--c-dark); }
+      .btn:focus-visible, a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+      .task-grid { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: auto; padding-top: 1.1rem; }
+      .task-grid .btn { flex: 1 1 auto; min-width: 100px; font-size: .88rem; padding: .5rem .75rem; }
+
+      /* ================= LAYOUT BARU: JEJAK ZIGZAG (TRAIL) ================= */
+      .lab-col { position: relative; z-index: 1; animation: rise-in .7s ease both; }
+      .lab-col:nth-child(1)  { animation-delay: .02s; }
+      .lab-col:nth-child(2)  { animation-delay: .08s; }
+      .lab-col:nth-child(3)  { animation-delay: .14s; }
+      .lab-col:nth-child(4)  { animation-delay: .20s; }
+      .lab-col:nth-child(5)  { animation-delay: .26s; }
+      .lab-col:nth-child(6)  { animation-delay: .32s; }
+      .lab-col:nth-child(7)  { animation-delay: .38s; }
+      .lab-col:nth-child(8)  { animation-delay: .44s; }
+      .lab-col:nth-child(9)  { animation-delay: .50s; }
+      .lab-col:nth-child(10) { animation-delay: .56s; }
+      .lab-col:nth-child(11) { animation-delay: .62s; }
+
+      /* Makmal: 2 lajur zigzag, jalan putus-putus di tengah, kad kanan turun sedikit */
+      .container.py-5 > .row {
+      --gap: clamp(3.5rem, 9vw, 7rem);
+      display: grid; grid-template-columns: 1fr 1fr;
+      column-gap: var(--gap); row-gap: 4.5rem;
+      margin: 0; padding: 1.5rem 0 4rem; position: relative;
+      }
+      .container.py-5 > .row > .lab-col { width: auto; max-width: none; padding: 0; margin: 0; }
+      .container.py-5 > .row > .lab-col:nth-child(even) { translate: 0 3.2rem; }
+
+      .container.py-5 > .row::before {          /* jalan */
+      content: ""; position: absolute; left: 50%; top: 0; bottom: 1rem; width: 10px;
+      transform: translateX(-50%); border-radius: 10px;
+      background: repeating-linear-gradient(180deg, #fff 0 18px, transparent 18px 34px);
+      }
+      .container.py-5 > .row::after {           /* bendera penamat */
+      content: "🏁"; position: absolute; left: 50%; bottom: -1.4rem;
+      transform: translateX(-50%); font-size: 2.6rem;
+      }
+      /* penyambung + bulatan pada jalan */
+      .container.py-5 > .row > .lab-col::before,
+      .container.py-5 > .row > .lab-col::after { content: ""; position: absolute; pointer-events: none; }
+      .container.py-5 > .row > .lab-col::before {
+      top: calc(2.2rem + 11px); height: 6px; border-radius: 6px;
+      width: calc(var(--gap) / 2 - 14px); background: var(--c-dark);
+      }
+      .container.py-5 > .row > .lab-col::after {
+      top: 2.2rem; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--c); border: 5px solid #fff; box-shadow: 0 3px 0 var(--c-dark);
+      }
+      .container.py-5 > .row > .lab-col:nth-child(odd)::before  { right: calc(var(--gap) / -2 + 14px); }
+      .container.py-5 > .row > .lab-col:nth-child(odd)::after   { right: calc(var(--gap) / -2 - 14px); }
+      .container.py-5 > .row > .lab-col:nth-child(even)::before { left:  calc(var(--gap) / -2 + 14px); }
+      .container.py-5 > .row > .lab-col:nth-child(even)::after  { left:  calc(var(--gap) / -2 - 14px); }
+
+      /* ------------------------- Seksyen Projek (kotak hadiah) ------------------------- */
+      div.bg-warning-subtle {
+      background:
+      radial-gradient(circle, rgba(255,255,255,.5) 3px, transparent 4px) 0 0 / 34px 34px,
+      linear-gradient(180deg, #ffe46e, #ffc23d) !important;
+      border-block: 6px dashed #fff;
+      }
+      div.bg-warning-subtle .section-glow h2 { -webkit-text-stroke-color: #d6432a; text-shadow: 0 6px 0 #9c2a15; }
+      div.bg-warning-subtle .section-glow .lead.text-body-secondary { border-color: #d6432a; }
+      div.bg-warning-subtle strong { color: #e63b32; }
+
+      div.bg-warning-subtle .row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 2.4rem 1.8rem; margin: 0; padding-bottom: 1rem;
+      }
+      div.bg-warning-subtle .row > .lab-col { width: auto; max-width: none; padding: 0; margin: 0; }
+      div.bg-warning-subtle .lab-col:nth-child(odd)  { rotate: -2deg; }
+      div.bg-warning-subtle .lab-col:nth-child(even) { rotate: 2deg; }
+      .project-card::before {                    /* lubang tag hadiah */
+      content: ""; position: absolute; top: 12px; right: 16px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #ffd84f; border: 4px solid var(--c-dark);
+      }
+      .project-card:hover { transform: translateY(-10px) scale(1.04) rotate(1deg); }
+
+      /* ------------------------- Footer (rumput) ------------------------- */
+      div.bg-dark {
+      position: relative; margin-top: 2rem;
+      background: linear-gradient(180deg, #4ccb52, #2a9d45) !important;
+      border: 0;
+      }
+      div.bg-dark::before {
+      content: ""; position: absolute; left: 0; right: 0; top: -23px; height: 24px;
+      background: radial-gradient(circle at 20px 24px, #4ccb52 0 20px, transparent 21px) repeat-x;
+      background-size: 40px 24px;
+      }
+      div.bg-dark::after {
+      content: "🌼  🌷  🌻  🌷  🌼"; position: absolute; left: 0; right: 0; top: -2.1rem;
+      text-align: center; font-size: 1.5rem; white-space: pre;
+      }
+      div.bg-dark p { text-shadow: 0 2px 0 rgba(0,70,20,.4); }
+
+      [id] { scroll-margin-top: 90px; }
+
+      /* ------------------------- Responsif & akses ------------------------- */
+      @media (max-width: 767.98px) {
+      .container.py-5 > .row { grid-template-columns: 1fr; row-gap: 3rem; }
+      .container.py-5 > .row > .lab-col:nth-child(even) { translate: none; }
+      .container.py-5 > .row::before,
+      .container.py-5 > .row::after,
+      .container.py-5 > .row > .lab-col::before,
+      .container.py-5 > .row > .lab-col::after { display: none; }
+      body::after { width: 170px; height: 170px; top: -40px; right: -40px; }
+      .bg-primary.bg-gradient::before { right: 6%; top: 4%; }
+      .bg-primary.bg-gradient::after  { left: 3%; top: 4%; }
+      div.bg-warning-subtle .lab-col:nth-child(odd),
+      div.bg-warning-subtle .lab-col:nth-child(even) { rotate: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+      html::before, body::before, body::after,
+      .bg-primary.bg-gradient::before, .bg-primary.bg-gradient::after,
+      .bg-primary.bg-gradient .container::before, .bg-primary.bg-gradient .container::after,
+      .bg-primary.bg-gradient img, .lab-col, .card:hover .lab-icon { animation: none; }
+      .card, .btn-outline-primary { transition: none; }
+      .card:hover, .project-card:hover { transform: none; }
+      }
+  </style>
+  <!-- =================== TAMAT TEMA =================== -->
+</head>
+ 
+<body class="bg-body-tertiary">
+ 
+  <div class="bg-primary bg-gradient text-white text-center py-5">
+    <div class="container py-4">
+      <img src="face.jpg" alt="Student photo" width="160" height="160"
+           class="rounded-circle border border-5 border-white shadow mb-4">
+      <p class="text-uppercase fw-semibold mb-2 opacity-75">
+        TTTM2113 – Web Development
+      </p>
+      <h1 class="display-5 fw-bold mb-3">Web Programming Deliverables</h1>
+      <p class="lead mb-0">A223431 – Muhammad Ammar Danish bin Bahazin</p>
+    </div>
+  </div>
+ 
+  <div class="container py-5">
+    <div class="text-center mb-5 section-glow">
+      <h2 class="display-6 fw-bold">Weekly Labs</h2>
+      <p class="lead text-body-secondary mb-0">
+        Practical exercises and activities throughout the course
+      </p>
+    </div>
+ 
+    <div class="row g-4">
+ 
+      <!-- LAB 1 -->
+      <div class="col-md-6 col-lg-4 lab-col">
+        <div class="card h-100 border-0 shadow-sm lab-card">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge text-bg-success align-self-start">Lab-1</span>
+              <span class="lab-icon">🧱</span>
+            </div>
+            <h3 class="h4 fw-bold">Basic HTML</h3>
+            <p class="text-body-secondary">Introduction to HTML elements and document structure.</p>
+            <div class="task-grid">
+              <a href="lab-1/index.html" class="btn btn-outline-primary">Open Task-1 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- LAB 2 -->
+      <div class="col-md-6 col-lg-4 lab-col">
+        <div class="card h-100 border-0 shadow-sm lab-card">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge text-bg-success align-self-start">Lab-2</span>
+              <span class="lab-icon">📝</span>
+            </div>
+            <h3 class="h4 fw-bold">HTML Forms</h3>
+            <p class="text-body-secondary">Creating forms and collecting user input with HTML.</p>
+            <div class="task-grid">
+              <a href="lab-2/biodata.html" class="btn btn-outline-primary">Biodata →</a>
+              <a href="lab-2/search.html" class="btn btn-outline-primary">Search →</a>
+              <a href="lab-2/login.html" class="btn btn-outline-primary">Login →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- LAB 3 -->
+      <div class="col-md-6 col-lg-4 lab-col">
+        <div class="card h-100 border-0 shadow-sm lab-card">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge text-bg-success align-self-start">Lab-3</span>
+              <span class="lab-icon">🎨</span>
+            </div>
+            <h3 class="h4 fw-bold">Cascading Style Sheet</h3>
+            <p class="text-body-secondary">Designing and styling web pages using CSS.</p>
+            <div class="task-grid">
+              <a href="lab-3/biodata.html" class="btn btn-outline-primary">Biodata →</a>
+              <a href="lab-3/content.html" class="btn btn-outline-primary">Content →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- LAB 4 -->
+      <div class="col-md-6 col-lg-4 lab-col">
+        <div class="card h-100 border-0 shadow-sm lab-card">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge text-bg-success align-self-start">Lab-4</span>
+              <span class="lab-icon">📱</span>
+            </div>
+            <h3 class="h4 fw-bold">Bootstrap</h3>
+            <p class="text-body-secondary">Creating responsive interfaces using Bootstrap 5.</p>
+            <div class="task-grid">
+              <a href="lab-4/cv.html" class="btn btn-outline-primary">Open Task-4 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- LAB 5 -->
+      <div class="col-md-6 col-lg-4 lab-col">
+        <div class="card h-100 border-0 shadow-sm lab-card">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge text-bg-success align-self-start">Lab-5</span>
+              <span class="lab-icon">🐘</span>
+            </div>
+            <h3 class="h4 fw-bold">Basic PHP</h3>
+            <p class="text-body-secondary">Introduction to server-side programming using PHP.</p>
+            <div class="task-grid">
+              <a href="lab-5/biodata.php" class="btn btn-outline-primary">Biodata →</a>
+              <a href="lab-5/edit_bio.php" class="btn btn-outline-primary">Edit Bio →</a>
+              <a href="lab-5/lecturers_list.php" class="btn btn-outline-primary">Lecturers List →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- LAB 6 -->
+      <div class="col-md-6 col-lg-4 lab-col">
+        <div class="card h-100 border-0 shadow-sm lab-card">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge text-bg-success align-self-start">Lab-6</span>
+              <span class="lab-icon">🗄️</span>
+            </div>
+            <h3 class="h4 fw-bold">PHP + MySQL</h3>
+            <p class="text-body-secondary">Connecting PHP applications to a MySQL database.</p>
+            <div class="task-grid">
+              <a href="lab-6/biodata.php" class="btn btn-outline-primary">Biodata →</a>
+              <a href="lab-6/index.php" class="btn btn-outline-primary">Edit Bio →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- LAB 7 -->
+      <div class="col-md-6 col-lg-4 lab-col">
+        <div class="card h-100 border-0 shadow-sm lab-card">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge text-bg-success align-self-start">Lab-7</span>
+              <span class="lab-icon">🧩</span>
+            </div>
+            <h3 class="h4 fw-bold">MVC Framework</h3>
+            <p class="text-body-secondary">Building web applications using the Model-View-Controller pattern.</p>
+            <div class="task-grid">
+              <a href="lab-7/guestbookcontroller" class="btn btn-outline-primary">My Guestbook →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- LAB 8 -->
+      <div class="col-md-6 col-lg-4 lab-col">
+        <div class="card h-100 border-0 shadow-sm lab-card">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge text-bg-success align-self-start">Lab-8</span>
+              <span class="lab-icon">⚙️</span>
+            </div>
+            <h3 class="h4 fw-bold">Advanced PHP</h3>
+            <p class="text-body-secondary">Developing more advanced server-side PHP applications.</p>
+            <div class="task-grid">
+              <a href="lab-8/index.php" class="btn btn-outline-primary">Index →</a>
+              <a href="lab-8/biodata.php" class="btn btn-outline-primary">Biodata →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- LAB 9 -->
+      <div class="col-md-6 col-lg-4 lab-col">
+        <div class="card h-100 border-0 shadow-sm lab-card">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge text-bg-success align-self-start">Lab-9</span>
+              <span class="lab-icon">✨</span>
+            </div>
+            <h3 class="h4 fw-bold">JavaScript</h3>
+            <p class="text-body-secondary">Adding interaction and dynamic behaviour to web pages.</p>
+            <div class="task-grid">
+              <a href="lab-9/kanban.html" class="btn btn-outline-primary">Kanban Padu →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- LAB 10 -->
+      <div class="col-md-6 col-lg-4 lab-col">
+        <div class="card h-100 border-0 shadow-sm lab-card">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge text-bg-success align-self-start">Lab-10</span>
+              <span class="lab-icon">🔌</span>
+            </div>
+            <h3 class="h4 fw-bold">jQuery</h3>
+            <p class="text-body-secondary">Simplifying JavaScript programming using jQuery.</p>
+            <div class="task-grid">
+              <a href="lab-10/kanban.html" class="btn btn-outline-primary"> Kanban Hensem →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- LAB 11 -->
+      <div class="col-md-6 col-lg-4 lab-col">
+        <div class="card h-100 border-0 shadow-sm lab-card">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge text-bg-success align-self-start">Lab-11</span>
+              <span class="lab-icon">🌐</span>
+            </div>
+            <h3 class="h4 fw-bold">AJAX + RESTful API + JSON</h3>
+            <p class="text-body-secondary">Working with web APIs and exchanging data using JSON.</p>
+            <div class="task-grid">
+              <a href="lab-11_spa/myguestbook_spa.php" class="btn btn-outline-primary">My Guestbook→</a>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+ 
+  <div class="bg-warning-subtle py-5">
+    <div class="container py-4">
+ 
+      <div class="text-center mb-5 section-glow">
+        <h2 class="display-6 fw-bold">Individual Project</h2>
+        <p class="lead text-body-secondary mx-auto mb-0">
+          My project is to develop a web-based back-office system
+          for a company that sells <strong>{Strategy Card Game}</strong>.
+          {Jual pelbagai jenis card game antara yang femes adalah uno, poker, saidina dan sebagainya.}
+        </p>
+      </div>
+ 
+      <div class="row g-4">
+ 
+        <div class="col-md-6 col-xl-3 lab-col">
+          <div class="card h-100 border-0 shadow-sm project-card">
+            <div class="card-body p-4 d-flex flex-column">
+              <span class="badge text-bg-primary mb-3 align-self-start">Project Task 1</span>
+              <h3 class="h4 fw-bold">HTML+CSS</h3>
+              <p class="text-body-secondary">Develop the initial interface and page structure for the project.</p>
+              <div class="task-grid">
+                <a href="pt1/home.php" class="btn btn-outline-primary">Open →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="col-md-6 col-xl-3 lab-col">
+          <div class="card h-100 border-0 shadow-sm project-card">
+            <div class="card-body p-4 d-flex flex-column">
+              <span class="badge text-bg-primary mb-3 align-self-start">Project Task 2</span>
+              <h3 class="h4 fw-bold">PHP + Database + MVC</h3>
+              <p class="text-body-secondary">Implement server-side functionality and database operations.</p>
+              <div class="task-grid">
+                <a href="pt2" class="btn btn-outline-primary">Open →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="col-md-6 col-xl-3 lab-col">
+          <div class="card h-100 border-0 shadow-sm project-card">
+            <div class="card-body p-4 d-flex flex-column">
+              <span class="badge text-bg-primary mb-3 align-self-start">Project Task 3</span>
+              <h3 class="h4 fw-bold">JavaScript + AJAX</h3>
+              <p class="text-body-secondary">Improve usability and responsiveness with JavaScript and AJAX.</p>
+              <div class="task-grid">
+                <a href="pt3/" class="btn btn-outline-primary">Open →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="col-md-6 col-xl-3 lab-col">
+          <div class="card h-100 border-0 shadow-sm project-card">
+            <div class="card-body p-4 d-flex flex-column">
+              <span class="badge text-bg-primary mb-3 align-self-start">Final</span>
+              <h3 class="h4 fw-bold">Final Enhancement</h3>
+              <p class="text-body-secondary">Complete the system and add meaningful enhancements to the project.</p>
+              <div class="task-grid">
+                <a href="#" class="btn btn-outline-primary">Open →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+      </div>
+    </div>
+  </div>
+ 
+  <div class="bg-dark text-white text-center py-4">
+    <div class="container">
+      <p class="fw-semibold mb-1">TTTM2113 Web Development</p>
+      <p class="text-secondary mb-0">Copyright © 2026 Your Website</p>
+    </div>
+  </div>
+ 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
